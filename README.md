@@ -15,3 +15,7 @@ Talabalar yotoqxonasiga ariza topshirish, hujjatlarni tekshirish va xonalarga jo
 3. **Sinov uchun kirish ma'lumotlari:**
    - **Admin login:** `admin` | **Parol:** `admin123` (yoki tizimdagi joriy parol)
    - **Talaba login:** `talaba` | **Parol:** `talaba123`
+   
+   ## Sinov ssenariylari (Test Cases)
+1. **Qabul qilish (Accept):** Bo‘sh o‘rni mavjud bo‘lgan xonaga (masalan, 102-xona) yangi talaba arizasi tasdiqlanadi va joy biriktiriladi.
+2. **Rad etish (Reject):** Sig‘imi to‘lgan xona (bandlik = sig‘im) ro‘yxatda **"To‘lgan"** holatiga o‘tadi va yangi ariza uchun tanlash ro‘yxatidan avtomatik chiqarib tashlanadi.
