@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DormFlow — Yotoqxona boshqaruv portali</title>
+<style>
+:root{--bg:#f4f7fb;--surface:#fff;--ink:#172235;--muted:#748198;--line:#e6ebf2;--blue:#2563eb;--blue2:#1d4ed8;--pale:#edf4ff;--green:#15966a;--amber:#c78317;--red:#d34b56;--shadow:0 10px 30px rgba(23,34,53,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:250px;background:#111d32;color:#d9e3f2;padding:24px 16px;display:flex;flex-direction:column;z-index:5}.brand{display:flex;align-items:center;gap:11px;padding:0 10px 28px;border-bottom:1px solid #29364b}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#4da3ff,#2357d8);display:grid;place-items:center;color:#fff;font-weight:900;font-size:19px}.brand b{font-size:18px;letter-spacing:.2px;color:white}.brand small{display:block;color:#8fa0ba;font-size:10px;letter-spacing:1.5px}.nav-label{font-size:10px;color:#7587a3;font-weight:800;letter-spacing:1.4px;padding:25px 12px 9px}.nav button{width:100%;border:0;background:transparent;color:#aebbd0;text-align:left;padding:11px 13px;border-radius:10px;margin:2px 0;display:flex;gap:12px;align-items:center;font-weight:600;transition:.15s}.nav button:hover,.nav button.active{background:#213a61;color:#fff}.nav .ico{width:19px;text-align:center;font-size:16px}.side-bottom{margin-top:auto;border-top:1px solid #29364b;padding:17px 8px 0;display:flex;align-items:center;gap:10px}.avatar{width:36px;height:36px;border-radius:50%;background:#dbeafe;color:#1d4ed8;display:grid;place-items:center;font-weight:800}.side-bottom b{display:block;color:#fff;font-size:12px}.side-bottom small{color:#91a1b9;font-size:11px}.main{margin-left:250px}.topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:4}.crumb{color:var(--muted);font-size:13px}.crumb strong{color:var(--ink)}.top-actions{display:flex;align-items:center;gap:14px}.role-switch{border:1px solid var(--line);background:#fff;padding:8px 12px;border-radius:9px;color:#40506a;font-weight:650}.bell{font-size:18px;color:#66758d}.content{max-width:1440px;margin:auto;padding:30px 34px 50px}.page-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:25px;gap:20px}.eyebrow{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.page-head h1{font-size:27px;line-height:1.2;margin:6px 0 7px;letter-spacing:-.7px}.sub{color:var(--muted);margin:0}.btn{border:0;border-radius:9px;padding:10px 15px;font-weight:700;display:inline-flex;align-items:center;gap:8px;transition:.15s}.primary{background:var(--blue);color:#fff;box-shadow:0 4px 10px #2563eb26}.primary:hover{background:var(--blue2)}.light{background:#f1f5f9;color:#40506a}.outline{background:#fff;border:1px solid var(--line);color:#40506a}.danger{background:#fff0f1;color:var(--red)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}.stat,.panel,.card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}.stat{padding:18px 19px}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:650}.stat-icon{width:34px;height:34px;border-radius:10px;background:var(--pale);display:grid;place-items:center;color:var(--blue);font-size:17px}.stat-num{font-size:27px;font-weight:800;letter-spacing:-.8px;margin:12px 0 1px}.stat-foot{font-size:11px;color:var(--muted)}.stat-foot em{font-style:normal;color:var(--green);font-weight:700}.grid-main{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,.9fr);gap:18px}.panel{padding:20px}.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:10px}.panel-head h2{font-size:16px;margin:0}.panel-head p{margin:3px 0 0;color:var(--muted);font-size:12px}.text-link{border:0;background:transparent;color:var(--blue);font-weight:700}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:left;color:#8793a6;font-size:10px;letter-spacing:.8px;text-transform:uppercase;padding:11px 9px;border-bottom:1px solid var(--line)}td{padding:14px 9px;border-bottom:1px solid #f0f2f6;font-size:12px}tr:last-child td{border-bottom:0}.student{display:flex;align-items:center;gap:9px}.mini-avatar{width:31px;height:31px;border-radius:9px;background:#e9f1ff;color:#3165c5;display:grid;place-items:center;font-weight:800}.student b{display:block;font-size:12px}.student small{display:block;color:var(--muted);font-size:10px}.status{display:inline-flex;padding:5px 8px;border-radius:20px;font-size:10px;font-weight:800}.s-review{background:#fff5df;color:#a66a08}.s-fix{background:#fff0f1;color:#c13e4a}.s-approved{background:#e6f7ef;color:#16845f}.s-pending{background:#edf3ff;color:#3768c6}.s-rejected{background:#f1f2f5;color:#6c7584}.row-action{border:0;background:#f4f7fb;border-radius:7px;padding:6px 9px;color:#53627a;font-weight:700;margin-right:4px}.row-action:hover{background:#e6ebf2}.occupancy{margin-bottom:17px}.occ-top{display:flex;justify-content:space-between;margin-bottom:8px;font-size:12px}.occ-top span:last-child{color:var(--muted)}.bar{height:8px;background:#edf1f6;border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#3b82f6,#60a5fa);transition:width .3s}.quick{display:grid;grid-template-columns:1fr 1fr;gap:9px}.quick button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:13px;text-align:left;color:#35445c;font-weight:700}.quick button span{display:block;font-size:19px;color:var(--blue);margin-bottom:5px}.activity{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid #f0f2f6}.activity:last-child{border:0}.dot{width:8px;height:8px;border-radius:50%;background:#3b82f6;margin:6px 2px}.activity b{font-size:12px}.activity small{display:block;color:var(--muted);font-size:10px}.toolbar{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}.search{border:1px solid var(--line);border-radius:9px;padding:10px 12px;min-width:220px;background:#fff;outline:none}.select{border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:#fff;color:#4b5870}.screen{display:none}.screen.active{display:block}.detail-layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(300px,.8fr);gap:18px}.detail-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:16px}.detail-title{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.detail-title h2{margin:0 0 4px;font-size:19px}.detail-title p{margin:0;color:var(--muted);font-size:12px}.section-title{font-size:13px;font-weight:800;margin:20px 0 12px}.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.info-item small{display:block;color:var(--muted);font-size:10px;margin-bottom:3px}.info-item b{font-size:12px}.doc{display:flex;align-items:center;justify-content:space-between;padding:12px;border:1px solid var(--line);border-radius:10px;margin-top:8px;cursor:pointer;transition:.15s}.doc:hover{border-color:#93c5fd;background:#f8fbff}.doc-left{display:flex;align-items:center;gap:10px}.pdf{width:34px;height:38px;border-radius:7px;background:#fff0f1;color:#d84a57;display:grid;place-items:center;font-weight:900;font-size:10px}.doc b{font-size:12px;display:block}.doc small{font-size:10px;color:var(--muted)}.timeline{border-left:2px solid #e8edf5;margin:10px 0 0 7px;padding-left:18px}.step{position:relative;padding:0 0 18px}.step:before{content:"";position:absolute;left:-24px;top:4px;width:10px;height:10px;border-radius:50%;background:#cbd5e1;border:2px solid white;box-shadow:0 0 0 1px #cbd5e1}.step.done:before{background:#20a477;box-shadow:0 0 0 1px #20a477}.step b{font-size:12px}.step small{display:block;color:var(--muted);font-size:10px}.decision textarea{width:100%;min-height:90px;resize:vertical;border:1px solid var(--line);border-radius:9px;padding:11px;outline:none}.decision textarea:focus,.search:focus{border-color:#8bb3ff;box-shadow:0 0 0 3px #2563eb12}.decision .btn{width:100%;justify-content:center;margin-top:9px}.decision-note{font-size:11px;color:var(--muted);margin:10px 0 0}.result-box{padding:28px;text-align:center;background:#fff;border:1px solid var(--line);border-radius:15px;max-width:650px;margin:35px auto;box-shadow:var(--shadow)}.result-icon{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-size:28px;margin:0 auto 15px;background:#e7f8ef;color:#16845f}.result-box.rejected .result-icon{background:#fff0f1;color:#d34b56}.result-box h2{margin:8px 0}.result-box p{color:var(--muted);max-width:480px;margin:8px auto 18px}.result-detail{background:#f7f9fc;border-radius:10px;padding:13px;margin:15px 0;text-align:left;font-size:12px}.result-detail b{display:block;margin-bottom:4px}.student-view{display:none}.student-banner{background:linear-gradient(110deg,#163a70,#2563eb);color:#fff;border-radius:16px;padding:24px 26px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;gap:15px}.student-banner h2{margin:0 0 5px;font-size:21px}.student-banner p{margin:0;color:#d7e6ff;font-size:12px}.banner-mark{font-size:44px;opacity:.8}.empty{padding:35px;text-align:center;color:var(--muted)}.toast{position:fixed;right:25px;bottom:25px;background:#172235;color:#fff;padding:13px 18px;border-radius:10px;box-shadow:var(--shadow);opacity:0;transform:translateY(12px);transition:.25s;z-index:20;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:block;font-size:11px;font-weight:750}.field.wide{grid-column:1/-1}.field input,.field select,.field textarea{display:block;width:100%;margin-top:6px;border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:#fff;color:var(--ink);font-weight:400;font-size:13px;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:#8bb3ff;box-shadow:0 0 0 3px #2563eb12}.field .invalid{border-color:var(--red)}.field .err{display:block;color:var(--red);font-weight:600;min-height:16px}.field .hint{display:block;color:var(--muted);font-weight:400}.alert{background:#fff0f1;color:#a8323d;border-radius:10px;padding:13px;margin-bottom:16px;font-size:12px}
+[hidden]{display:none!important}.demo-note{background:#e6f7ef;color:#16845f;border-radius:9px;padding:9px 11px;font-size:12px;font-weight:700;margin:12px 0}.demo-bar{background:#e6f7ef;color:#16845f;text-align:center;font-size:12px;font-weight:700;padding:6px 12px}.set-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--line)}.set-row b{display:block;font-size:13px}.set-row small{color:var(--muted)}.links{display:flex;justify-content:space-between;margin-top:10px}.help-text{background:#edf4ff;border-radius:10px;padding:11px;font-size:12px;margin:10px 0 0}.modal{position:fixed;inset:0;background:#0f172a99;display:grid;place-items:center;padding:20px;z-index:10;overflow:auto}.modal-card{width:100%;max-width:480px;background:#fff;border-radius:16px;padding:24px;box-shadow:0 20px 50px #0004}.modal-card h2{margin:0 0 6px;font-size:18px}.pass{display:block;position:relative}.pass input{padding-right:44px!important}.eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:36px;height:32px;border:0;background:transparent;color:#66758d;display:grid;place-items:center;border-radius:7px}.eye:hover,.eye[aria-pressed=true]{color:var(--blue)}.eye .slash{display:none}.eye[aria-pressed=true] .slash{display:block}.login{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#111d32,#1d4ed8)}.login-box{width:100%;max-width:390px;background:#fff;border-radius:16px;padding:28px;box-shadow:0 20px 50px #0004}.login-box h1{font-size:22px;margin:14px 0 4px}.login-box .field{margin-top:6px}.login-box .btn{width:100%;justify-content:center;margin-top:10px}.login-err{color:var(--red);font-size:12px;font-weight:700;min-height:18px;margin:8px 0 0}.phone{display:flex;align-items:stretch;margin-top:6px}.phone b{display:flex;align-items:center;padding:0 12px;border:1px solid var(--line);border-right:0;border-radius:9px 0 0 9px;background:#f1f5f9;font-size:13px}.field .phone input{margin:0;border-radius:0 9px 9px 0;min-width:0}button:disabled{opacity:.45;cursor:not-allowed}.occ-item{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-top:8px}.pdf-paper{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:20px;margin:14px 0;font-size:13px;line-height:1.6}.sync-badge{font-size:11px;font-weight:700;padding:4px 9px;border-radius:20px;background:#e6f7ef;color:#15966a;display:inline-flex;align-items:center;gap:5px}
+
+@media(max-width:1050px){.sidebar{width:215px}.main{margin-left:215px}.stats{grid-template-columns:repeat(2,1fr)}.grid-main,.detail-layout{grid-template-columns:1fr}}
+@media(max-width:720px){
+  .sidebar{width:76px;padding:14px 6px}
+  .brand{padding:0 4px 16px;justify-content:center}
+  .brand>div:last-child,.nav-label,.side-bottom>div:last-child{display:none}
+  .nav button{flex-direction:column;justify-content:center;gap:3px;padding:9px 2px;font-size:9px;text-align:center}
+  .nav button .ico{font-size:17px;width:auto}
+  .nav button .nav-text{display:block;line-height:1.1;max-width:66px;overflow:hidden;text-overflow:ellipsis}
+  .side-bottom{justify-content:center;padding:12px 0 0}
+  .main{margin-left:76px}
+  .topbar{padding:0 12px;height:60px}
+  .sync-badge{display:none}
+  .content{padding:18px 12px}
+  .page-head{display:block}.page-head .btn{margin-top:12px}
+  .stats{gap:9px}.stat{padding:13px}.stat-num{font-size:22px}
+  .top-actions{gap:8px}.role-switch{font-size:11px;padding:7px 9px}
+  .info-grid,.form-grid{grid-template-columns:1fr}
+  .student-banner{padding:18px}.banner-mark{display:none}
+}
+</style>
+</head>
+<body>
+<div class="login" id="login">
+ <div class="login-box">
+  <div class="logo">D</div>
+  <h1 id="loginTitle">DormFlow’ga kirish</h1>
+  <p class="sub">Yotoqxona portali (Onlayn sinxronizatsiya)</p>
+  <div class="demo-note" id="cloudStatus">Bulutli baza bilan bog‘lanmoqda...</div>
+  <label class="field" id="regNameField" hidden>F.I.Sh.<input id="regName" placeholder="Familiya Ism"></label>
+  <label class="field" id="regSecretField" hidden>Maxfiy kalit so‘z (parolni tiklash uchun)<input id="regSecret" placeholder="Masalan: Sevimli rang yoki kod"></label>
+  <label class="field">Login<input id="loginUser" autocomplete="off" autocapitalize="off"></label>
+  <label class="field">Parol<span class="pass"><input id="loginPass" type="password" autocomplete="off"><button type="button" class="eye" data-for="loginPass" aria-label="Parolni ko‘rsatish" aria-pressed="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16"/></svg></button></span></label>
+  <label class="field" id="regPass2Field" hidden>Parolni takrorlang<span class="pass"><input id="regPass2" type="password" autocomplete="off"><button type="button" class="eye" data-for="regPass2" aria-label="Parolni ko‘rsatish" aria-pressed="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16"/></svg></button></span></label>
+  <div class="links"><button type="button" class="text-link" id="forgotBtn">Parolni unutdingizmi?</button><button type="button" class="text-link" id="helpBtn">Yordam</button></div>
+  <p class="help-text" id="helpText" hidden></p>
+  <p class="login-err" id="loginErr" role="alert"></p>
+  <button type="button" class="btn primary" id="loginBtn">Kirish</button>
+  <button type="button" class="btn light" id="modeBtn">Talaba sifatida ro‘yxatdan o‘tish</button>
+ </div>
+</div>
+
+<div class="app" hidden>
+<aside class="sidebar">
+  <div class="brand"><div class="logo">D</div><div><b>DormFlow</b><small>RESIDENCE PORTAL</small></div></div>
+  <div class="nav-label">ASOSIY MENYU</div>
+  <nav class="nav" id="adminNav">
+    <button class="active" data-screen="dashboard"><span class="ico">▦</span><span class="nav-text">Umumiy</span></button>
+    <button data-screen="applications"><span class="ico">▤</span><span class="nav-text">Arizalar</span></button>
+    <button data-screen="rooms"><span class="ico">⌂</span><span class="nav-text">Xonalar</span></button>
+    <button data-screen="students"><span class="ico">♙</span><span class="nav-text">Talabalar</span></button>
+    <button data-screen="reports"><span class="ico">📊</span><span class="nav-text">Hisobot</span></button>
+  </nav>
+  <div class="nav-label">TIZIM</div>
+  <nav class="nav"><button data-screen="settings"><span class="ico">⚙</span><span class="nav-text">Sozlama</span></button></nav>
+  <div class="side-bottom"><div class="avatar">AM</div><div><b>Admin Manager</b><small>Yotoqxona xodimi</small></div></div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+  <div class="crumb">DormFlow <span style="color:#c4ccda"> / </span> <strong id="crumb">Umumiy ko‘rinish</strong></div>
+  <div class="top-actions">
+    <span class="sync-badge" id="syncBadge">● Onlayn baza ulangan</span>
+    <select class="role-switch" id="roleSwitch" hidden><option value="admin">Admin ko‘rinishi</option><option value="student">Talaba ko‘rinishi</option></select>
+    <button type="button" class="avatar" id="topAvatar" style="border:0" title="Akkaunt sozlamalari" aria-label="Akkaunt sozlamalari">AM</button>
+    <button type="button" class="role-switch" id="logoutBtn">Chiqish</button>
+  </div>
+</header>
+<div class="demo-bar" id="topSyncBar">Barcha o‘zgarishlar (parollar, arizalar, PDF hujjatlar, xonalar) barcha qurilmalarda real vaqtda yangilanadi</div>
+
+<div class="content">
+<!-- DASHBOARD -->
+<section class="screen active" id="dashboard">
+  <div class="page-head"><div><div class="eyebrow">BOSHQARUV PANELI / 2026–2027</div><h1>Umumiy ko‘rinish</h1><p class="sub">Yotoqxona faoliyati va arizalar holati bo‘yicha qisqacha ma’lumot.</p></div><button class="btn primary" onclick="showScreen('applications')">＋ Arizalarni ko‘rish</button></div>
+  <div class="stats">
+    <div class="stat"><div class="stat-top">Jami arizalar <span class="stat-icon">▤</span></div><div class="stat-num" id="statTotalApps">4</div><div class="stat-foot"><em>Faol</em> joriy semestrda</div></div>
+    <div class="stat"><div class="stat-top">Ko‘rib chiqilmoqda <span class="stat-icon" style="background:#fff5df;color:#b7791f">◷</span></div><div class="stat-num" id="statReviewApps">2</div><div class="stat-foot">Tekshiruv kutilmoqda</div></div>
+    <div class="stat"><div class="stat-top">Joylashtirilgan <span class="stat-icon" style="background:#e6f7ef;color:#15966a">✓</span></div><div class="stat-num" id="statApprovedApps">1</div><div class="stat-foot">Faol joylashtirilgan talabalar</div></div>
+    <div class="stat"><div class="stat-top">Bo‘sh o‘rinlar <span class="stat-icon" style="background:#f1edff;color:#7554c8">⌂</span></div><div class="stat-num" id="freeCount">199</div><div class="stat-foot" id="totalCapFoot">Jami 200 ta o‘rindan</div></div>
+  </div>
+  <div class="grid-main">
+    <div class="panel">
+      <div class="panel-head"><div><h2>So‘nggi arizalar</h2><p>Yaqinda yuborilgan talabalar arizalari</p></div><button class="text-link" onclick="showScreen('applications')">Barchasi →</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Talaba</th><th>Ariza ID</th><th>Sana</th><th>Holat</th><th></th></tr></thead><tbody id="recentRows"></tbody></table></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><div><h2>Yotoqxona bandligi</h2><p id="dashCapSub">Umumiy sig‘im: 200 o‘rin</p></div><span style="font-size:20px">⌂</span></div>
+      <div style="display:flex;align-items:baseline;gap:8px;margin:12px 0 19px"><strong id="dashOccPct" style="font-size:31px">0.5%</strong><span id="dashOccRatio" style="color:var(--green);font-size:11px;font-weight:700">1 / 200 band</span></div>
+      <div class="bar" style="height:11px"><i id="dashOccBar" style="width:0.5%"></i></div>
+      <div id="floorBars" style="margin-top:22px"></div>
+    </div>
+  </div>
+  <div class="grid-main" style="margin-top:18px">
+    <div class="panel"><div class="panel-head"><div><h2>Tezkor amallar</h2><p>Ko‘p ishlatiladigan bo‘limlar</p></div></div><div class="quick"><button onclick="showScreen('applications')"><span>▤</span>Arizalarni tekshirish</button><button onclick="showScreen('rooms')"><span>⌂</span>Xonalarni boshqarish</button><button onclick="showScreen('students')"><span>♙</span>Talabalar ro‘yxati</button><button onclick="showScreen('reports')"><span>📊</span>Hisobotlarni ko‘rish</button></div></div>
+    <div class="panel"><div class="panel-head"><div><h2>So‘nggi faollik</h2><p>Tizimdagi oxirgi amallar</p></div></div><div id="activityFeed"></div></div>
+  </div>
+</section>
+
+<!-- APPLICATIONS -->
+<section class="screen" id="applications">
+ <div class="page-head"><div><div class="eyebrow">ARIZALAR / RO‘YXAT</div><h1>Arizalarni boshqarish</h1><p class="sub">Talabalar yuborgan arizalarni tekshiring va qaror qabul qiling.</p></div><button class="btn outline" onclick="exportCSV('applications')">↓ Eksport (CSV)</button></div>
+ <div class="panel">
+  <div class="toolbar">
+   <input class="search" id="searchInput" placeholder="Talaba yoki ariza ID bo‘yicha qidirish..." oninput="filterRows()">
+   <select class="select" id="statusFilter" onchange="filterRows()">
+    <option value="all">Barcha holatlar</option>
+    <option value="review">Tekshiruvda</option>
+    <option value="fix">Tuzatish kerak</option>
+    <option value="approved">Tasdiqlangan</option>
+    <option value="cancelled">Bekor qilingan</option>
+   </select>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>Talaba</th><th>Ariza ID</th><th>Yo‘nalish</th><th>Yuborilgan sana</th><th>Holat</th><th>Amal</th></tr></thead><tbody id="applicationRows"></tbody></table></div>
+ </div>
+</section>
+
+<!-- APPLICATION DETAIL -->
+<section class="screen" id="applicationDetail">
+ <div class="page-head"><div><div class="eyebrow" id="detailCrumb">ARIZALAR / DF-2026-0248</div><h1>Ariza tafsilotlari</h1><p class="sub">Talaba ma’lumotlari, hujjatlar va qaror qabul qilish.</p></div><button class="btn outline" onclick="showScreen('applications')">← Orqaga</button></div>
+ <div class="detail-layout">
+  <div>
+   <div class="detail-card"><div class="detail-title"><div><h2>Sardor Aliyev</h2><p>Ariza ID: DF-2026-0248 · 03.12.2026</p></div><span class="status s-review" id="detailStatus">Tekshiruvda</span></div>
+    <div class="section-title">Shaxsiy ma’lumotlar</div><div class="info-grid"><div class="info-item"><small>F.I.Sh.</small><b></b></div><div class="info-item"><small>Talaba ID</small><b></b></div><div class="info-item"><small>Yo‘nalish</small><b></b></div><div class="info-item"><small>Kurs</small><b></b></div><div class="info-item"><small>Telefon</small><b></b></div><div class="info-item"><small>Doimiy manzil</small><b></b></div></div>
+    <div class="section-title">Yuklangan hujjatlar (ko‘rish uchun bosing)</div>
+    <div class="doc" onclick="previewDoc(0)"><div class="doc-left"><div class="pdf">PDF</div><div><b></b><small></small></div></div><span class="status s-approved">Ko‘rish</span></div>
+    <div class="doc" onclick="previewDoc(1)"><div class="doc-left"><div class="pdf">PDF</div><div><b></b><small></small></div></div><span class="status s-approved">Ko‘rish</span></div>
+   </div>
+   <div class="detail-card"><div class="section-title" style="margin-top:0">Ariza tarixi</div><div class="timeline"><div class="step done"><b>Ariza yuborildi</b><small></small></div><div class="step done"><b>Dastlabki tekshiruv</b><small></small></div><div class="step"><b>Yakuniy qaror</b><small>Mas’ul xodim qarorini kutmoqda</small></div></div></div>
+  </div>
+  <div>
+   <div class="detail-card decision"><div class="section-title" style="margin-top:0">Qaror qabul qilish</div><p class="sub" style="font-size:11px;margin-bottom:13px">Arizani tasdiqlang yoki kamchilikni ko‘rsatib qaytaring.</p>
+    <label style="font-size:11px;font-weight:750;display:block;margin:10px 0 6px">Izoh / qaror sababi</label><textarea id="decisionReason" placeholder="Talabaga ko‘rinadigan izohni kiriting..."></textarea>
+    <div class="section-title">Joy ajratish</div>
+    <label class="field">Bo‘sh xona<select id="roomSelect"></select></label>
+    <button class="btn primary" onclick="approve()">✓ Tasdiqlash va joy ajratish</button>
+    <button class="btn danger" onclick="reject()">↶ Tuzatish uchun qaytarish</button>
+    <p class="decision-note">Qaytarish uchun sabab yozish majburiy.</p>
+   </div>
+   <div class="detail-card"><div class="section-title" style="margin-top:0">Tekshiruv eslatmasi</div><p class="sub" style="font-size:12px">Qaror qabul qilishdan oldin talabgor ma’lumotlari va ilova qilingan hujjatlarni ochib tekshiring.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- ROOMS -->
+<section class="screen" id="rooms">
+ <div class="page-head"><div><div class="eyebrow">YOTOQXONA / JOYLAR</div><h1>Xonalar va o‘rinlar</h1><p class="sub">Xonalar sig‘imi va bandlik holatini boshqaring.</p></div><button class="btn primary" onclick="openAddRoom()">＋ Xona qo‘shish</button></div>
+ <div class="stats">
+  <div class="stat"><div class="stat-top">Jami xonalar</div><div class="stat-num" id="roomTotalCount">50</div><div class="stat-foot" id="roomFloorFoot">5 qavat bo‘yicha</div></div>
+  <div class="stat"><div class="stat-top">Jami o‘rinlar</div><div class="stat-num" id="roomTotalBeds">200</div><div class="stat-foot">Barcha xonalar</div></div>
+  <div class="stat"><div class="stat-top">Band o‘rinlar</div><div class="stat-num" id="roomBusyBeds">1</div><div class="stat-foot" id="roomBusyPct">0.5% bandlik</div></div>
+  <div class="stat"><div class="stat-top">Bo‘sh o‘rinlar</div><div class="stat-num" id="roomFreeBeds">199</div><div class="stat-foot">Joylashtirish mumkin</div></div>
+ </div>
+ <div class="panel">
+  <div class="panel-head"><div><h2>Xonalar ro‘yxati</h2><p>Xonadagi talabalarni ko‘rish, sig‘imni tahrirlash yoki bo‘sh xonani o‘chirish mumkin</p></div><select class="select" id="floorFilter" onchange="renderRooms()"><option value="all">Barcha qavatlar</option><option value="1">1-qavat</option><option value="2">2-qavat</option><option value="3">3-qavat</option><option value="4">4-qavat</option><option value="5">5-qavat</option></select></div>
+  <div class="table-wrap"><table><thead><tr><th>Xona</th><th>Qavat</th><th>Sig‘im</th><th>Band</th><th>Bo‘sh</th><th>Holat</th><th>Amal</th></tr></thead><tbody id="roomRows"></tbody></table></div>
+ </div>
+</section>
+
+<!-- STUDENTS -->
+<section class="screen" id="students">
+ <div class="page-head"><div><div class="eyebrow">FOYDALANUVCHILAR</div><h1>Talabalar</h1><p class="sub">Yotoqxonaga ariza bergan va ro‘yxatdan o‘tgan talabalar ro‘yxati.</p></div><button class="btn outline" onclick="exportCSV('students')">↓ Eksport (CSV)</button></div>
+ <div class="panel">
+  <div class="toolbar">
+   <input class="search" id="studentSearch" placeholder="Ism, ID yoki yo‘nalish bo‘yicha..." oninput="filterStudents()">
+   <select class="select" id="courseFilter" onchange="filterStudents()"><option value="all">Barcha kurslar</option><option value="1">1-kurs</option><option value="2">2-kurs</option><option value="3">3-kurs</option><option value="4">4-kurs</option></select>
+   <select class="select" id="studentStatusFilter" onchange="filterStudents()"><option value="all">Barcha holatlar</option><option value="s-review">Ko‘rib chiqilmoqda</option><option value="s-fix">Tuzatish kerak</option><option value="s-approved">Joylashtirilgan</option><option value="s-rejected">Bekor qilingan</option><option value="s-pending">Ariza bermagan</option></select>
+  </div>
+  <p class="sub" id="studentCount" style="font-size:12px;margin-bottom:8px"></p>
+  <div class="table-wrap"><table><thead><tr><th>Talaba</th><th>ID</th><th>Yo‘nalish</th><th>Kurs</th><th>Yotoqxona holati</th><th>Amal</th></tr></thead><tbody id="studentRows"></tbody></table></div>
+  <div class="empty" id="studentEmpty" hidden>Hech qanday talaba topilmadi.</div>
+ </div>
+</section>
+
+<!-- REPORTS -->
+<section class="screen" id="reports">
+ <div class="page-head"><div><div class="eyebrow">ANALITIKA</div><h1>Hisobotlar</h1><p class="sub">Yotoqxona bo‘yicha joriy ko‘rsatkichlar.</p></div><button class="btn outline" onclick="exportCSV('applications')">↓ Hisobotni yuklash (CSV)</button></div>
+ <div class="grid-main">
+  <div class="panel"><h2>Arizalar holati taqsimoti</h2><div id="reportBars" style="margin-top:22px"></div></div>
+  <div class="panel"><h2>Hisobot davri</h2><p class="sub">2026–2027 o‘quv yili</p><div class="stat-num" id="reportTotalNum">4</div><p class="sub" style="margin-bottom:16px">Jami qabul qilingan ariza</p><button class="btn primary" onclick="exportCSV('applications')">CSV hisobot yaratish</button></div>
+ </div>
+</section>
+
+<!-- SETTINGS -->
+<section class="screen" id="settings">
+ <div class="page-head"><div><div class="eyebrow">TIZIM</div><h1>Sozlamalar</h1><p class="sub">Tizim va akkaunt konfiguratsiyasi.</p></div></div>
+ <div id="adminAccount">
+  <div class="panel" id="accountCard" style="margin-bottom:18px;max-width:560px">
+   <h2 style="margin-top:0">Akkaunt</h2>
+   <div class="set-row"><div><b id="accName"></b><small id="accLogin"></small></div></div>
+   <div class="set-row"><div><b>Parol</b><small>Kirish parolini yangilash</small></div><button type="button" class="btn outline" id="passBtn">Almashtirish</button></div>
+  </div>
+ </div>
+ <div class="panel" style="margin-bottom:18px;max-width:560px">
+  <h2 style="margin-top:0">Yotoqxona ma’lumotlari</h2>
+  <div class="info-grid" style="margin-top:16px">
+   <div class="info-item"><small>Nomi</small><b>Cyber University — 1-son yotoqxona</b></div>
+   <div class="info-item"><small>O‘quv yili</small><b>2026–2027</b></div>
+   <div class="info-item"><small>Umumiy sig‘im</small><b id="setTotalCap">200 o‘rin</b></div>
+   <div class="info-item"><small>Baza holati</small><b style="color:var(--green)">Firebase Realtime Cloud (PATCH)</b></div>
+  </div>
+ </div>
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;max-width:960px">
+  <div class="panel">
+   <h2 style="margin-top:0">Talaba parolini tiklash</h2>
+   <p class="sub" style="font-size:12px;margin-bottom:10px">O‘rnatilgan yangi parol barcha qurilmalarda darhol kuchga kiradi.</p>
+   <label class="field">Talaba logini<input id="resetUser" autocomplete="off" placeholder="Masalan: talaba"></label>
+   <div style="margin-top:10px"><label class="field">Vaqtinchalik parol<span class="pass"><input id="resetPass" type="password" autocomplete="off"><button type="button" class="eye" data-for="resetPass" aria-label="Parolni ko‘rsatish" aria-pressed="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16"/></svg></button></span></label></div>
+   <p class="login-err" id="resetErr" role="alert"></p>
+   <button type="button" class="btn primary" id="resetBtn">Parolni tiklash</button>
+  </div>
+  <div class="panel">
+   <h2 style="margin-top:0">Bulutli bazani tiklash</h2>
+   <p class="sub" style="font-size:12px;margin-bottom:16px">Barcha qo‘shilgan arizalar, parollar va xonalarni o‘chirib, umumiy bazani dastlabki holatiga qaytaradi.</p>
+   <button type="button" class="btn danger" id="resetDemoBtn">↺ Boshlang‘ich holatga qaytarish</button>
+  </div>
+ </div>
+</section>
+
+<!-- STUDENT SETTINGS -->
+<section class="screen" id="studentSettings"><div class="page-head"><div><div class="eyebrow">TALABA KABINETI</div><h1>Sozlamalar</h1></div><button type="button" class="btn outline" id="settingsBack">← Kabinetga qaytish</button></div><div id="studentAccount"></div></section>
+
+<!-- RESULT SCREEN -->
+<section class="screen" id="resultScreen"><div class="page-head"><div><div class="eyebrow">ARIZA NATIJASI</div><h1>Qaror natijasi</h1><p class="sub">Talabaga ko‘rsatiladigan natija sahifasi.</p></div><button class="btn outline" onclick="showScreen('applications')">← Arizalarga qaytish</button></div><div class="result-box" id="resultBox"><div class="result-icon" id="resultIcon">✓</div><div class="eyebrow" id="resultEyebrow">ARIZA TASDIQLANDI</div><h2 id="resultTitle">Sizga yotoqxonadan joy ajratildi</h2><p id="resultText">Arizangiz muvaffaqiyatli ko‘rib chiqildi. Quyida joylashuv ma’lumotlari keltirilgan.</p><div class="result-detail" id="resultDetail"><b>Ajratilgan joy</b><span>102-xona · 2-qavat</span></div></div></section>
+
+<!-- STUDENT VIEW -->
+<section class="student-view" id="studentView">
+ <div class="page-head"><div><div class="eyebrow">TALABA KABINETI</div><h1 id="hello">Assalomu alaykum!</h1><p class="sub">Yotoqxona arizangiz va joylashuv ma’lumotlari.</p></div></div>
+ <form class="panel" id="appForm" novalidate>
+  <div class="panel-head"><div><h2>Yotoqxonaga ariza</h2><p>* belgili maydonlarni to‘ldirish majburiy (PDF fayl maks. 1.5 MB)</p></div></div>
+  <div class="alert" id="formNote" hidden></div>
+  <div class="form-grid">
+   <label class="field">F.I.Sh. *<input name="name" autocomplete="name" placeholder="Familiya Ism"><span class="err"></span></label>
+   <label class="field">Talaba ID *<input name="sid" placeholder="Masalan: ST-2024-0192"><span class="err"></span></label>
+   <label class="field">Yo‘nalish *<input name="major" placeholder="Masalan: Kompyuter injiniringi"><span class="err"></span></label>
+   <label class="field">Kurs *<select name="course"><option value="">Tanlang</option><option>1</option><option>2</option><option>3</option><option>4</option></select><span class="err"></span></label>
+   <label class="field">Telefon *<span class="phone"><b>+998</b><input name="phone" type="tel" inputmode="numeric" placeholder="90 123 45 67"></span><span class="err"></span></label>
+   <label class="field">Doimiy manzil *<input name="address" placeholder="Viloyat, tuman"><span class="err"></span></label>
+   <label class="field">Talabalik ma’lumotnomasi (PDF) *<input name="doc1" type="file" accept=".pdf"><span class="hint"></span><span class="err"></span></label>
+   <label class="field">Pasport nusxasi (PDF) *<input name="doc2" type="file" accept=".pdf"><span class="hint"></span><span class="err"></span></label>
+   <label class="field wide">Qo‘shimcha izoh<textarea name="note" rows="3"></textarea></label>
+  </div>
+  <button class="btn primary" type="button" id="sendBtn" style="margin-top:12px">Arizani yuborish</button>
+ </form>
+ <div id="cabinet">
+ <div id="cabinetActions" style="display:flex;justify-content:flex-end;margin-bottom:12px"></div>
+ <div class="student-banner"><div><div class="eyebrow" style="color:#bcd6ff">DORMFLOW / SHAXSIY KABINET</div><h2 id="studentBannerTitle">Arizangiz ko‘rib chiqilmoqda</h2><p id="studentBannerText">Ariza holati o‘zgarganda sizga xabar beriladi.</p></div><div class="banner-mark">⌂</div></div>
+ <div class="grid-main"><div class="panel"><div class="panel-head"><div><h2>Mening arizam</h2><p>DF-2026-0248 · 03.12.2026</p></div><span class="status s-review" id="studentAppStatus">Tekshiruvda</span></div><div class="info-grid"><div class="info-item"><small>F.I.Sh.</small><b></b></div><div class="info-item"><small>Talaba ID</small><b></b></div><div class="info-item"><small>Yo‘nalish</small><b></b></div><div class="info-item"><small>Kurs</small><b></b></div></div><div class="section-title">Ariza jarayoni</div><div class="timeline"><div class="step done"><b>Ariza yuborildi</b><small></small></div><div class="step done"><b>Hujjatlar tekshirildi</b><small></small></div><div class="step" id="studentFinalStep"><b>Yakuniy qaror</b><small>Kutilmoqda</small></div></div></div><div class="panel"><div class="panel-head"><div><h2>Mening joyim</h2><p>Yotoqxonadagi joylashuv</p></div></div><div id="studentRoom" class="empty">Hozircha xona biriktirilmagan.</div></div></div>
+ </div>
+</section>
+</div>
+</main>
+</div>
+
+<!-- MODAL: PASSWORD -->
+<div class="modal" id="passModal" hidden><div class="login-box">
+ <h1 style="margin-top:0">Parolni almashtirish</h1>
+ <label class="field">Joriy parol<span class="pass"><input id="oldPass" type="password" autocomplete="off"><button type="button" class="eye" data-for="oldPass" aria-label="Parolni ko‘rsatish" aria-pressed="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16"/></svg></button></span></label>
+ <label class="field">Yangi parol (kamida 6 belgi)<span class="pass"><input id="newPass" type="password" autocomplete="off"><button type="button" class="eye" data-for="newPass" aria-label="Parolni ko‘rsatish" aria-pressed="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16"/></svg></button></span></label>
+ <label class="field">Yangi parolni takrorlang<span class="pass"><input id="newPass2" type="password" autocomplete="off"><button type="button" class="eye" data-for="newPass2" aria-label="Parolni ko‘rsatish" aria-pressed="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16"/></svg></button></span></label>
+ <p class="login-err" id="passErr" role="alert"></p>
+ <button type="button" class="btn primary" id="passSave">Saqlash</button>
+ <button type="button" class="btn light" id="passClose">Bekor qilish</button>
+</div></div>
+
+<!-- MODAL: FORGOT PASSWORD SELF-RESET -->
+<div class="modal" id="forgotModal" hidden><div class="login-box">
+ <h1 style="margin-top:0">Parolni tiklash</h1>
+ <p class="sub">Ro‘yxatdan o‘tishda kiritgan maxfiy kalit so‘zingiz orqali parolni yangilang.</p>
+ <label class="field">Loginingiz<input id="fpLogin" placeholder="Masalan: talaba2" autocomplete="off"></label>
+ <label class="field">Maxfiy kalit so‘z<input id="fpSecret" placeholder="Ro‘yxatdan o‘tishdagi maxfiy so‘z" autocomplete="off"></label>
+ <label class="field">Yangi parol (kamida 6 belgi)<span class="pass"><input id="fpNewPass" type="password" autocomplete="off"><button type="button" class="eye" data-for="fpNewPass" aria-label="Parolni ko‘rsatish" aria-pressed="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16"/></svg></button></span></label>
+ <p class="login-err" id="fpErr" role="alert"></p>
+ <button type="button" class="btn primary" id="fpSaveBtn">Parolni yangilash</button>
+ <button type="button" class="btn light" onclick="$('forgotModal').hidden=true">Bekor qilish</button>
+</div></div>
+
+<!-- MODAL: ADD / EDIT ROOM -->
+<div class="modal" id="addRoomModal" hidden><div class="login-box">
+ <h1 style="margin-top:0" id="roomModalTitle">Yangi xona qo‘shish</h1>
+ <p class="sub" id="roomModalSub">Yangi xona raqamini kiriting (masalan: 111 yoki 511).</p>
+ <label class="field" id="roomFloorField">Qavat<select id="newRoomFloor"><option value="1">1-qavat</option><option value="2">2-qavat</option><option value="3">3-qavat</option><option value="4">4-qavat</option><option value="5">5-qavat</option></select></label>
+ <label class="field">Xona raqami<input id="newRoomNo" type="number" placeholder="Masalan: 111"></label>
+ <label class="field">Sig‘im (o‘rinlar soni)<input id="newRoomCap" type="number" value="4" min="1" max="8"></label>
+ <p class="login-err" id="roomErr" role="alert"></p>
+ <button type="button" class="btn primary" id="saveRoomBtn">Saqlash</button>
+ <button type="button" class="btn light" onclick="$('addRoomModal').hidden=true">Bekor qilish</button>
+</div></div>
+
+<!-- MODAL: ROOM OCCUPANTS -->
+<div class="modal" id="roomOccupantsModal" hidden><div class="modal-card">
+ <div style="display:flex;justify-content:space-between;align-items:center">
+  <div><h2 id="occModalTitle">101-xona tarkibi</h2><p class="sub" id="occModalSub">Bandlik holati</p></div>
+  <button type="button" class="btn light" onclick="$('roomOccupantsModal').hidden=true">✕</button>
+ </div>
+ <div id="occList" style="margin-top:14px"></div>
+</div></div>
+
+<!-- MODAL: PDF PREVIEW -->
+<div class="modal" id="pdfModal" hidden><div class="modal-card" style="max-width:640px">
+ <div style="display:flex;justify-content:space-between;align-items:center">
+  <div><h2 id="pdfModalTitle">Hujjat ko‘rinishi</h2><p class="sub" id="pdfModalSub">PDF fayl tekshiruvi</p></div>
+  <button type="button" class="btn light" onclick="$('pdfModal').hidden=true">✕</button>
+ </div>
+ <div id="pdfModalBody"></div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+
+const BASE_URL='https://azimjon-1d498-default-rtdb.europe-west1.firebasedatabase.app/dormflow_v2';
+const SESSION_KEY='dormflow_active_login_v2';
+
+const INITIAL_APPS={
+  'DF-2026-0248':{id:'DF-2026-0248',name:'Sardor Aliyev',sid:'ST-2024-0192',major:'Kompyuter injiniringi',course:'2',phone:'+998 90 123 45 67',address:'Toshkent viloyati, Ohangaron',doc1:"Talabalik_ma'lumotnomasi.pdf",doc2:'Pasport_nusxasi.pdf',note:'2-kurs talabasiman, yotoqxonaga ehtiyojim bor.',date:'03.12.2026',status:'review',reason:'',room:'',owner:'talaba'},
+  'DF-2026-0247':{id:'DF-2026-0247',name:'Madina Karimova',sid:'ST-2026-0031',major:'Iqtisodiyot',course:'1',phone:'+998 91 234 56 78',address:'Samarqand viloyati, Urgut',doc1:'Malumotnoma_1kurs.pdf',doc2:'Pasport_MK.pdf',note:'',date:'02.12.2026',status:'fix',reason:'Talabalik ma’lumotnomasida muhr aniq ko‘rinmagan, qayta yuklang.',room:''},
+  'DF-2026-0246':{id:'DF-2026-0246',name:'Javohir Bekov',sid:'ST-2023-0108',major:'Mexanika muhandisligi',course:'3',phone:'+998 93 345 67 89',address:'Farg‘ona viloyati, Qo‘qon',doc1:'Talaba_malumotnoma.pdf',doc2:'ID_karta.pdf',note:'',date:'02.12.2026',status:'approved',reason:'Barcha hujjatlar to‘g‘ri.',room:'101-xona · 1-qavat'},
+  'DF-2026-0245':{id:'DF-2026-0245',name:'Nigora Toshpulatova',sid:'ST-2026-0084',major:'Axborot tizimlari',course:'1',phone:'+998 94 456 78 90',address:'Buxoro viloyati, G‘ijduvon',doc1:'Oquv_joyidan_malumotnoma.pdf',doc2:'Pasport_NT.pdf',note:'Viloyatdan kelganman.',date:'01.12.2026',status:'review',reason:'',room:''}
+};
+
+let apps=JSON.parse(JSON.stringify(INITIAL_APPS));
+const STATUS={review:['Tekshiruvda','s-review'],fix:['Tuzatish kerak','s-fix'],approved:['Tasdiqlangan','s-approved'],cancelled:['Bekor qilingan','s-rejected']};
+let currentId='DF-2026-0248',myId=null,cabinetId=null;
+
+const FLOORS=[1,2,3,4,5];
+let ROOM_LIST=FLOORS.flatMap(f=>Array.from({length:10},(_,i)=>({no:f*100+i+1,floor:f,cap:4})));
+let activities=[
+  {color:'#3b82f6',title:'Yangi ariza kelib tushdi',sub:'Sardor Aliyev · 8 daqiqa oldin'},
+  {color:'#e6a23c',title:'Hujjat tuzatish uchun qaytarildi',sub:'Madina Karimova · 1 soat oldin'},
+  {color:'#15966a',title:'Joy biriktirildi (101-xona)',sub:'Javohir Bekov · 3 soat oldin'}
+];
+let removed=[];
+
+function logActivity(title,sub,color='#3b82f6'){
+  activities.unshift({color,title,sub});
+  if(activities.length>6)activities.pop();
+  renderActivities();
+  patchCloud('activities',activities);
+}
+function renderActivities(){
+  $('activityFeed').innerHTML=activities.map(a=>`<div class="activity"><span class="dot" style="background:${a.color}"></span><div><b>${escapeHtml(a.title)}</b><small>${escapeHtml(a.sub)}</small></div></div>`).join('');
+}
+
+function showScreen(id){
+  renderAll();
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  $('studentView').style.display='none';
+  const el=$(id);if(el)el.classList.add('active');
+  $('crumb').textContent=({dashboard:'Umumiy ko‘rinish',applications:'Arizalar',applicationDetail:'Ariza tafsilotlari',rooms:'Xonalar va o‘rinlar',students:'Talabalar',reports:'Hisobotlar',settings:'Sozlamalar',resultScreen:'Qaror natijasi',studentSettings:'Sozlamalar'})[id]||'DormFlow';
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.screen===id));
+}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showScreen(b.dataset.screen)));
+
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2700)}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function initials(n){return n.split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase()}
+function setStatus(el,s){el.textContent=STATUS[s][0];el.className='status '+STATUS[s][1]}
+
+function renderAll(){
+  renderTables();
+  renderRooms();
+  renderStatsAndReports();
+  renderActivities();
+}
+
+function renderTables(){
+  const list=Object.values(apps).filter(a=>a&&!a.replaced).sort((a,b)=>b.id.localeCompare(a.id));
+  $('recentRows').innerHTML=list.slice(0,4).map(a=>`
+    <tr>
+      <td><div class="student"><div class="mini-avatar">${escapeHtml(initials(a.name))}</div><div><b>${escapeHtml(a.name)}</b><small>${escapeHtml(a.major)} · ${a.course}-kurs</small></div></div></td>
+      <td>${a.id}</td>
+      <td>${a.date}</td>
+      <td><span class="status ${STATUS[a.status][1]}">${STATUS[a.status][0]}</span></td>
+      <td><button class="row-action" onclick="openApplication('${a.id}')">Ochish</button></td>
+    </tr>`).join('');
+
+  $('applicationRows').innerHTML=list.map(a=>`
+    <tr data-app="${a.id}" data-status="${a.status}">
+      <td><div class="student"><div class="mini-avatar">${escapeHtml(initials(a.name))}</div><div><b>${escapeHtml(a.name)}</b><small>${a.course}-kurs</small></div></div></td>
+      <td>${a.id}</td>
+      <td>${escapeHtml(a.major)}</td>
+      <td>${a.date}</td>
+      <td><span class="status ${STATUS[a.status][1]}">${STATUS[a.status][0]}</span></td>
+      <td><button class="${a.status==='review'?'btn primary':'row-action'}" style="${a.status==='review'?'padding:7px 10px;font-size:11px':''}" onclick="openApplication('${a.id}')">${a.status==='review'?'Ko‘rib chiqish':'Ochish'}</button></td>
+    </tr>`).join('');
+  filterRows();
+  renderStudents();
+}
+
+function renderStatsAndReports(){
+  const list=Object.values(apps).filter(a=>a&&!a.replaced);
+  const total=list.length;
+  const rev=list.filter(a=>a.status==='review').length;
+  const app=list.filter(a=>a.status==='approved').length;
+  const fix=list.filter(a=>a.status==='fix').length;
+  const can=list.filter(a=>a.status==='cancelled').length;
+
+  $('statTotalApps').textContent=total;
+  $('statReviewApps').textContent=rev;
+  $('statApprovedApps').textContent=app;
+  $('reportTotalNum').textContent=total;
+
+  const pct=n=>total?Math.round((n/total)*100):0;
+  $('reportBars').innerHTML=`
+    <div class="occupancy"><div class="occ-top"><b>Tasdiqlangan</b><span>${app} · ${pct(app)}%</span></div><div class="bar"><i style="width:${pct(app)}%"></i></div></div>
+    <div class="occupancy"><div class="occ-top"><b>Ko‘rib chiqilmoqda</b><span>${rev} · ${pct(rev)}%</span></div><div class="bar"><i style="width:${pct(rev)}%;background:#e7aa43"></i></div></div>
+    <div class="occupancy"><div class="occ-top"><b>Qaytarilgan (tuzatish)</b><span>${fix} · ${pct(fix)}%</span></div><div class="bar"><i style="width:${pct(fix)}%;background:#d86b73"></i></div></div>
+    <div class="occupancy"><div class="occ-top"><b>Bekor qilingan</b><span>${can} · ${pct(can)}%</span></div><div class="bar"><i style="width:${pct(can)}%;background:#94a3b8"></i></div></div>
+  `;
+}
+
+function openApplication(id){
+  if(!apps[id]){toast('Ariza topilmadi.');return}
+  currentId=id;const a=apps[currentId],d=$('applicationDetail');
+  $('detailCrumb').textContent='ARIZALAR / '+a.id;
+  d.querySelector('.detail-title h2').textContent=a.name;
+  d.querySelector('.detail-title p').textContent='Ariza ID: '+a.id+' · '+a.date;
+  const v=[a.name,a.sid,a.major,a.course+'-kurs',a.phone,a.address];
+  d.querySelectorAll('.info-item b').forEach((b,i)=>b.textContent=v[i]);
+  d.querySelectorAll('.doc').forEach((doc,i)=>{
+    const hasCloudPdf=i?!!a.doc2Data:!!a.doc1Data;
+    doc.querySelector('b').textContent=i?a.doc2:a.doc1;
+    doc.querySelector('small').textContent=hasCloudPdf?'Haqiqiy PDF · Bulutdan yuklangan (ko‘rish uchun bosing)':'Demo hujjat · Ko‘rish uchun bosing';
+  });
+  let n=$('studentNote');if(!n){n=document.createElement('p');n.id='studentNote';n.className='sub';n.style.marginTop='12px';d.querySelector('.detail-card').append(n)}
+  n.textContent=a.status==='cancelled'&&a.cancelReason?'Bekor qilish sababi: '+a.cancelReason:a.note?'Talaba izohi: '+a.note:'';
+  if(a.status==='review'&&!a.viewed){a.viewed=true;patchCloud('apps/'+a.id+'/viewed',true);}
+  renderDocs(a);
+  setStatus($('detailStatus'),a.status);
+  d.querySelectorAll('.decision .btn').forEach(b=>b.disabled=a.status==='cancelled');
+  $('decisionReason').value=a.reason;
+  fillRoomSelect(a);
+  showScreen('applicationDetail');
+}
+
+function previewDoc(idx){
+  const a=apps[currentId];
+  const fileName=idx?a.doc2:a.doc1;
+  const pdfData=idx?a.doc2Data:a.doc1Data;
+  $('pdfModalTitle').textContent=fileName;
+  $('pdfModalSub').textContent=a.name+' ('+a.sid+')';
+  if(pdfData){
+    $('pdfModalBody').innerHTML=`
+      <div style="margin:10px 0;display:flex;justify-content:flex-end">
+        <a href="${pdfData}" download="${escapeHtml(fileName)}" class="btn primary" style="padding:7px 12px;font-size:12px">↓ PDF faylni yuklab olish</a>
+      </div>
+      <iframe src="${pdfData}" style="width:100%;height:440px;border:1px solid var(--line);border-radius:10px"></iframe>`;
+  }else{
+    $('pdfModalBody').innerHTML=`
+      <div class="pdf-paper">
+        <div style="text-align:center;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px">
+          <b>O‘ZBEKISTON RESPUBLIKASI OLIY TA’LIM MUASSASASI</b><br>
+          <small style="color:var(--muted)">${idx?'SHAXSNI TASDIQLOVCHI HUJJAT NUSXASI':'O‘QISH JOYIDAN MA’LUMOTNOMA'}</small>
+        </div>
+        <p><b>Talaba F.I.Sh.:</b> ${escapeHtml(a.name)}</p>
+        <p><b>Talaba ID:</b> ${escapeHtml(a.sid)}</p>
+        <p><b>Ta’lim yo‘nalishi:</b> ${escapeHtml(a.major)} (${a.course}-kurs)</p>
+        <p><b>Doimiy yashash manzili:</b> ${escapeHtml(a.address)}</p>
+        <p><b>Hujjat holati:</b> Boshlang‘ich demo ma’lumot</p>
+      </div>`;
+  }
+  $('pdfModal').hidden=false;
+}
+
+function renderDocs(a){
+  const d=$('applicationDetail');
+  d.querySelectorAll('.doc .status').forEach(x=>{x.textContent='Ko‘rish';x.className='status s-pending'});
+  const st=d.querySelectorAll('.step');
+  st[0].querySelector('small').textContent=a.date;
+  st[1].className='step'+(a.status==='approved'||a.status==='fix'?' done':'');
+  st[1].querySelector('b').textContent='Hujjatlarni tekshirish';
+  st[1].querySelector('small').textContent=STATUS[a.status][0];
+  st[2].className='step'+(a.status==='approved'?' done':'');
+  st[2].querySelector('small').textContent=a.status==='review'?'Mas’ul xodim qarorini kutmoqda':STATUS[a.status][0];
+}
+
+function showResult(a){
+  const ok=a.status==='approved';
+  $('resultBox').className='result-box'+(ok?'':' rejected');
+  $('resultIcon').textContent=ok?'✓':'!';
+  $('resultEyebrow').textContent=ok?'ARIZA TASDIQLANDI':'TUZATISH TALAB QILINADI';
+  $('resultTitle').textContent=ok?'Sizga yotoqxonadan joy ajratildi':'Arizangiz tuzatish uchun qaytarildi';
+  $('resultText').textContent=ok?'Arizangiz muvaffaqiyatli ko‘rib chiqildi. Ajratilgan joy ma’lumotlari quyida.':'Quyidagi sabab bo‘yicha tuzatish kiriting va qayta yuboring.';
+  $('resultDetail').innerHTML=ok?'<b>Ajratilgan joy</b><span>'+escapeHtml(a.room)+'</span>':'<b>Xodim izohi</b><span>'+escapeHtml(a.reason)+'</span>';
+  showScreen('resultScreen');
+}
+
+async function approve(){
+  const a=apps[currentId];
+  if(!$('roomSelect').value){toast('Bo‘sh xona qolmagan.');return}
+  a.status='approved';
+  a.room=$('roomSelect').value;
+  a.reason=$('decisionReason').value.trim();
+  setStatus($('detailStatus'),a.status);
+  renderDocs(a);
+  renderAll();
+  await patchCloud('apps/'+a.id,{status:a.status,room:a.room,reason:a.reason});
+  logActivity('Joy biriktirildi ('+a.room.split(' ')[0]+')',a.name+' · Hozirgina','#15966a');
+  showResult(a);
+  toast('Ariza tasdiqlandi');
+}
+
+async function reject(){
+  const reason=$('decisionReason').value.trim();
+  if(!reason){toast('Qaytarish sababini yozing.');$('decisionReason').focus();return}
+  const a=apps[currentId];
+  a.status='fix';
+  a.reason=reason;
+  a.room='';
+  setStatus($('detailStatus'),a.status);
+  renderDocs(a);
+  renderAll();
+  await patchCloud('apps/'+a.id,{status:a.status,room:'',reason:a.reason});
+  logActivity('Hujjat tuzatish uchun qaytarildi',a.name+' · Hozirgina','#e6a23c');
+  showResult(a);
+  toast('Ariza tuzatish uchun qaytarildi');
+}
+
+function roomLabel(no){
+  const r=ROOM_LIST.find(x=>x.no===no);
+  const fl=r?r.floor:String(no)[0];
+  return no+'-xona · '+fl+'-qavat';
+}
+function occupantsOf(no,skip){
+  return Object.values(apps).filter(a=>a&&a!==skip&&!a.replaced&&a.status==='approved'&&parseInt(a.room)===no);
+}
+function freeIn(no,skip){
+  const r=ROOM_LIST.find(x=>x.no===no);
+  const cap=r?r.cap:4;
+  return Math.max(0,cap-occupantsOf(no,skip).length);
+}
+function fillRoomSelect(a){
+  const sel=$('roomSelect');sel.innerHTML='';
+  FLOORS.forEach(f=>{
+    const list=ROOM_LIST.filter(r=>r.floor===f&&freeIn(r.no,a)>0);
+    if(!list.length)return;
+    const g=document.createElement('optgroup');g.label=f+'-qavat';
+    list.forEach(r=>g.append(new Option(r.no+'-xona · '+freeIn(r.no,a)+' ta bo‘sh o‘rin',roomLabel(r.no))));
+    sel.append(g);
+  });
+  if(a.room)sel.value=a.room;
+}
+function renderRooms(){
+  const filter=$('floorFilter').value;
+  $('roomRows').innerHTML=ROOM_LIST.filter(r=>filter==='all'||String(r.floor)===filter).map(r=>{
+    const occ=occupantsOf(r.no).length;
+    const free=Math.max(0,r.cap-occ);
+    return `<tr>
+      <td><b>${r.no}</b></td>
+      <td>${r.floor}-qavat</td>
+      <td>${r.cap}</td>
+      <td>${occ}</td>
+      <td>${free}</td>
+      <td><span class="status ${free?'s-approved">Bo‘sh joy bor':'s-rejected">To‘lgan'}</span></td>
+      <td>
+        <button class="row-action" onclick="openRoomOccupants(${r.no})">Tarkib (${occ})</button>
+        <button class="row-action" onclick="openEditRoom(${r.no})" title="Sig‘imni tahrirlash">✎</button>
+        ${occ===0?`<button class="row-action" style="color:var(--red)" onclick="deleteRoom(this,${r.no})" title="Xonani o‘chirish">✕</button>`:''}
+      </td>
+    </tr>`;
+  }).join('');
+
+  const totalCap=ROOM_LIST.reduce((s,r)=>s+r.cap,0);
+  const busy=ROOM_LIST.reduce((s,r)=>s+occupantsOf(r.no).length,0);
+  const pct=totalCap?+(busy/totalCap*100).toFixed(1)+'%':'0%';
+
+  $('roomTotalCount').textContent=ROOM_LIST.length;
+  $('roomTotalBeds').textContent=totalCap;
+  $('roomBusyBeds').textContent=busy;
+  $('roomBusyPct').textContent=pct+' bandlik';
+  $('roomFreeBeds').textContent=$('freeCount').textContent=totalCap-busy;
+  $('totalCapFoot').textContent='Jami '+totalCap+' ta o‘rindan';
+  $('dashCapSub').textContent='Umumiy sig‘im: '+totalCap+' o‘rin';
+  $('setTotalCap').textContent=totalCap+' o‘rin';
+
+  $('dashOccPct').textContent=pct;
+  $('dashOccRatio').textContent=busy+' / '+totalCap+' band';
+  $('dashOccBar').style.width=pct;
+
+  $('floorBars').innerHTML=FLOORS.map(f=>{
+    const fRooms=ROOM_LIST.filter(r=>r.floor===f);
+    const fCap=fRooms.reduce((s,r)=>s+r.cap,0);
+    const fBusy=fRooms.reduce((s,r)=>s+occupantsOf(r.no).length,0);
+    const fPct=fCap?(fBusy/fCap*100):0;
+    return `<div class="occupancy"><div class="occ-top"><b>${f}-qavat</b><span>${fBusy} / ${fCap}</span></div><div class="bar"><i style="width:${fPct}%"></i></div></div>`;
+  }).join('');
+}
+
+let editingRoomNo=null;
+function openAddRoom(){
+  editingRoomNo=null;
+  $('roomModalTitle').textContent='Yangi xona qo‘shish';
+  $('roomModalSub').textContent='Yangi xona raqamini kiriting (masalan: 111 yoki 511).';
+  $('roomFloorField').hidden=false;
+  $('newRoomNo').disabled=false;
+  $('roomErr').textContent='';
+  $('newRoomNo').value='';
+  $('newRoomCap').value=4;
+  $('addRoomModal').hidden=false;
+  $('newRoomNo').focus();
+}
+function openEditRoom(no){
+  const r=ROOM_LIST.find(x=>x.no===no);
+  if(!r)return;
+  editingRoomNo=no;
+  $('roomModalTitle').textContent=no+'-xona sig‘imini tahrirlash';
+  $('roomModalSub').textContent=r.floor+'-qavat · Hozir band: '+occupantsOf(no).length+' kishi';
+  $('roomFloorField').hidden=true;
+  $('newRoomNo').value=no;
+  $('newRoomNo').disabled=true;
+  $('newRoomCap').value=r.cap;
+  $('roomErr').textContent='';
+  $('addRoomModal').hidden=false;
+  $('newRoomCap').focus();
+}
+$('saveRoomBtn').addEventListener('click',async()=>{
+  const cap=+$('newRoomCap').value;
+  if(!cap||cap<1||cap>8)return $('roomErr').textContent='Sig‘im 1 dan 8 gacha bo‘lishi kerak.';
+  if(editingRoomNo!==null){
+    const occ=occupantsOf(editingRoomNo).length;
+    if(cap<occ)return $('roomErr').textContent='Xonada hozir '+occ+' talaba bor, sig‘im bundan kam bo‘lolmaydi.';
+    const r=ROOM_LIST.find(x=>x.no===editingRoomNo);
+    r.cap=cap;
+    $('addRoomModal').hidden=true;
+    renderRooms();
+    await patchCloud('rooms',ROOM_LIST);
+    toast(editingRoomNo+'-xona sig‘imi yangilandi.');
+    return;
+  }
+  const floor=+$('newRoomFloor').value;
+  const no=+$('newRoomNo').value;
+  if(!no||no<100)return $('roomErr').textContent='To‘g‘ri xona raqamini kiriting (masalan: 111).';
+  if(ROOM_LIST.some(r=>r.no===no))return $('roomErr').textContent='Bu raqamli xona allaqachon mavjud.';
+  ROOM_LIST.push({no,floor,cap});
+  ROOM_LIST.sort((a,b)=>a.no-b.no);
+  $('addRoomModal').hidden=true;
+  renderRooms();
+  await patchCloud('rooms',ROOM_LIST);
+  toast(no+'-xona qo‘shildi.');
+});
+
+async function deleteRoom(btn,no){
+  if(occupantsOf(no).length>0){toast('Xonada talabalar bor, avval ularni bo‘shating.');return}
+  if(!btn.dataset.sure){
+    btn.dataset.sure=1;btn.textContent='Aniqmi?';
+    setTimeout(()=>{delete btn.dataset.sure;if(btn)btn.textContent='✕'},3500);
+    return;
+  }
+  ROOM_LIST=ROOM_LIST.filter(r=>r.no!==no);
+  renderRooms();
+  await patchCloud('rooms',ROOM_LIST);
+  toast(no+'-xona o‘chirildi.');
+}
+
+function openRoomOccupants(no){
+  const r=ROOM_LIST.find(x=>x.no===no);
+  const list=occupantsOf(no);
+  $('occModalTitle').textContent=no+'-xona tarkibi ('+r.floor+'-qavat)';
+  $('occModalSub').textContent='Band: '+list.length+' / '+r.cap+' o‘rin';
+  if(!list.length){
+    $('occList').innerHTML='<div class="empty" style="padding:20px">Bu xonada hozircha talaba yo‘q.</div>';
+  }else{
+    $('occList').innerHTML=list.map(a=>`
+      <div class="occ-item">
+        <div><b>${escapeHtml(a.name)}</b><small style="display:block;color:var(--muted)">${escapeHtml(a.sid)} · ${escapeHtml(a.major)} (${a.course}-kurs)</small></div>
+        <button type="button" class="btn danger" style="padding:6px 10px;font-size:11px" onclick="evictStudent('${a.id}',${no})">Joydan chiqarish</button>
+      </div>`).join('');
+  }
+  $('roomOccupantsModal').hidden=false;
+}
+
+async function evictStudent(appId,roomNo){
+  const a=apps[appId];
+  if(!a)return;
+  a.status='review';
+  a.room='';
+  a.reason='Admin tomonidan xonadan bo‘shatildi.';
+  renderAll();
+  openRoomOccupants(roomNo);
+  await patchCloud('apps/'+appId,{status:'review',room:'',reason:a.reason});
+  logActivity('Talaba xonadan chiqarildi',a.name+' ('+roomNo+'-xona)','#d34b56');
+  toast(a.name+' xonadan chiqarildi.');
+}
+
+function exportCSV(type){
+  let rows=[],filename='dormflow_export.csv';
+  if(type==='applications'){
+    filename='dormflow_arizalar.csv';
+    rows=[['Ariza ID','F.I.Sh.','Talaba ID','Yonalish','Kurs','Telefon','Manzil','Sana','Holat','Ajratilgan xona']];
+    Object.values(apps).filter(a=>a&&!a.replaced).forEach(a=>{
+      rows.push([a.id,a.name,a.sid,a.major,a.course,a.phone,a.address,a.date,STATUS[a.status][0],a.room||'—']);
+    });
+  }else{
+    filename='dormflow_talabalar.csv';
+    rows=[['F.I.Sh.','Talaba ID','Yonalish','Kurs','Holat']];
+    Object.values(apps).filter(a=>a&&!a.replaced).forEach(a=>{
+      rows.push([a.name,a.sid,a.major,a.course,STATUS[a.status][0]]);
+    });
+  }
+  const csv='\uFEFF'+rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement('a');
+  link.href=url;link.download=filename;link.click();
+  URL.revokeObjectURL(url);
+  toast('Fayl yuklab olindi: '+filename);
+}
+
+function renderCabinet(){
+  const a=apps[cabinetId];
+  $('appForm').hidden=!!a;$('cabinet').hidden=!a;
+  $('hello').textContent=a?'Assalomu alaykum, '+a.name+'!':'Assalomu alaykum!';
+  if(!a)return;
+  const text={
+    review:['Arizangiz ko‘rib chiqilmoqda','Ariza holati o‘zgarganda sizga xabar beriladi.','Yakuniy qaror','Kutilmoqda'],
+    fix:['Arizangizga tuzatish kiritish kerak','Xodim izohini o‘qing va arizani qayta yuboring.','Tuzatish talab qilindi',a.reason],
+    approved:['Sizga yotoqxonadan joy ajratildi','Arizangiz tasdiqlandi. Xona ma’lumotlari quyida.','Ariza tasdiqlandi va joy ajratildi',a.reason||'Tasdiqlandi'],
+    cancelled:['Arizangiz bekor qilindi','Xohlasangiz, yangi ariza topshirishingiz mumkin.','Ariza bekor qilindi',a.cancelReason?'Sabab: '+a.cancelReason:'Talaba tomonidan']
+  }[a.status];
+  $('studentBannerTitle').textContent=text[0];$('studentBannerText').textContent=text[1];
+  $('studentFinalStep').className='step'+(a.status==='approved'?' done':'');
+  $('studentFinalStep').innerHTML='<b>'+text[2]+'</b><small>'+escapeHtml(text[3])+'</small>';
+  const c=$('cabinet');setStatus($('studentAppStatus'),a.status);
+  c.querySelector('.panel-head p').textContent=a.id+' · '+a.date;
+  const v=[a.name,a.sid,a.major,a.course+'-kurs'];c.querySelectorAll('.info-item b').forEach((b,i)=>b.textContent=v[i]);
+  const steps=c.querySelectorAll('.step');steps[0].querySelector('small').textContent=a.date;
+  const checked=a.status==='approved'||a.status==='fix';
+  steps[1].className='step'+(checked?' done':'');const busy=a.status==='review'&&a.viewed;steps[1].querySelector('b').textContent=checked?'Hujjatlar tekshirildi':busy?'Hujjatlar tekshirilmoqda':'Hujjatlarni tekshirish';steps[1].querySelector('small').textContent=checked?a.date:busy?'Xodim arizani ko‘rmoqda':'Kutilmoqda';
+  const room=$('studentRoom');
+  if(a.status==='approved'){room.className='';room.innerHTML='<div style="background:#edf7f2;border-radius:12px;padding:18px"><b style="font-size:18px">'+escapeHtml(a.room)+'</b><p class="sub">Yotoqxona: 1-son yotoqxona</p><span class="status s-approved">Joy biriktirilgan</span></div>'}
+  else{room.className='empty';room.textContent=a.status==='cancelled'?'Xona biriktirilmagan.':'Ariza tasdiqlangandan keyin xona biriktiriladi.';
+    if(a.status==='fix'&&a.id===myId){const b=document.createElement('button');b.className='btn primary';b.style.marginTop='10px';b.textContent='Arizani tuzatish';b.onclick=editApplication;room.append(document.createElement('br'),b)}}
+  const act=$('cabinetActions');act.innerHTML='';
+  const b=document.createElement('button');
+  if(a.status==='approved'){
+    b.className='btn danger';b.textContent='Arizani bekor qilish';
+    b.onclick=()=>{
+      act.innerHTML='<div class="panel" style="width:100%"><label class="field">Bekor qilish sababi *<textarea id="cancelReason" rows="3" placeholder="Nima uchun joydan voz kechyapsiz?"></textarea><span class="err"></span></label><p class="sub" style="font-size:12px">Bekor qilinsa, ajratilgan joy ham bekor bo‘ladi.</p><div style="display:flex;gap:9px;margin-top:10px"><button type="button" class="btn danger" id="cancelYes">Bekor qilishni tasdiqlash</button><button type="button" class="btn light" id="cancelNo">Orqaga</button></div></div>';
+      $('cancelNo').onclick=renderCabinet;
+      $('cancelYes').onclick=()=>{const t=$('cancelReason'),why=t.value.trim();if(!why){setError(t,'Sababni yozing.');t.focus();return}cancelApplication(why)};
+      $('cancelReason').focus();
+    };
+    act.append(b);
+  }else if(a.status==='review'||a.status==='fix'){
+    b.className='btn danger';b.textContent='Arizani bekor qilish';
+    b.onclick=()=>{if(b.dataset.sure){cancelApplication()}else{b.dataset.sure=1;b.textContent='Rostdan bekor qilinsinmi? Yana bosing';setTimeout(()=>{delete b.dataset.sure;b.textContent='Arizani bekor qilish'},4000)}};
+    act.append(b);
+  }else if(a.status==='cancelled'){
+    b.className='btn primary';b.textContent='Yangi ariza berish';
+    b.onclick=()=>{$('appForm').hidden=false;$('cabinet').hidden=true;window.scrollTo(0,0)};
+    act.append(b);
+  }
+}
+
+async function cancelApplication(why){
+  myId=cabinetId;const a=apps[myId];
+  a.status='cancelled';a.reason='';a.room='';a.cancelReason=why||'';
+  renderAll();renderCabinet();
+  await patchCloud('apps/'+myId,{status:'cancelled',reason:'',room:'',cancelReason:a.cancelReason});
+  logActivity('Ariza talaba tomonidan bekor qilindi',a.name,'#6c7584');
+  toast('Ariza bekor qilindi');
+}
+
+function editApplication(){
+  const a=apps[myId],f=$('appForm');
+  ['name','sid','major','course','phone','address','note'].forEach(k=>f.elements[k].value=a[k]);
+  f.elements.phone.value=formatPhone(a.phone);
+  ['doc1','doc2'].forEach(k=>f.elements[k].parentElement.querySelector('.hint').textContent='Joriy fayl: '+a[k]+' (yangi yuklamasangiz eski fayl saqlanadi)');
+  $('formNote').hidden=false;$('formNote').textContent='Xodim izohi: '+a.reason;
+  f.hidden=false;$('cabinet').hidden=true;window.scrollTo(0,0);
+}
+
+function formatPhone(v){let d=v.replace(/\D/g,'');if(d.length>9&&d.startsWith('998'))d=d.slice(3);d=d.slice(0,9);return [d.slice(0,2),d.slice(2,5),d.slice(5,7),d.slice(7)].filter(Boolean).join(' ')}
+$('appForm').elements.phone.addEventListener('input',e=>e.target.value=formatPhone(e.target.value));
+function setError(el,msg){el.classList.toggle('invalid',!!msg);el.closest('.field').querySelector('.err').textContent=msg}
+
+const MAX_PDF_BYTES=1.5*1024*1024;
+function validate(f,old){
+  let first=null;
+  ['name','sid','major','course','phone','address','doc1','doc2'].forEach(k=>{
+    const el=f.elements[k],val=el.value.trim();let msg='';
+    if(el.type==='file'){
+      const file=el.files[0];
+      if(!file){if(!old)msg='PDF faylni yuklang.'}
+      else if(!/\.pdf$/i.test(file.name))msg='Faqat PDF fayl qabul qilinadi.';
+      else if(file.size>MAX_PDF_BYTES)msg='Fayl hajmi 1.5 MB dan oshmasligi kerak.';
+    }
+    else if(!val)msg='Bu maydonni to‘ldiring.';
+    else if(k==='name'&&val.split(/\s+/).length<2)msg='Familiya va ismni to‘liq yozing.';
+    else if(k==='sid'&&Object.values(apps).some(a=>a&&a!==old&&!a.replaced&&a.status!=='cancelled'&&a!==apps[myId]&&a.sid===val.toUpperCase()))msg='Bu talaba ID bilan ariza mavjud.';
+    else if(k==='phone'&&val.replace(/\D/g,'').length!==9)msg='9 ta raqam kiriting: 90 123 45 67';
+    setError(el,msg);if(msg&&!first)first=el;
+  });
+  if(first)first.focus();return !first;
+}
+
+function fileToBase64(file){
+  return new Promise((res,rej)=>{
+    const r=new FileReader();
+    r.onload=()=>res(r.result);
+    r.onerror=rej;
+    r.readAsDataURL(file);
+  });
+}
+
+$('appForm').addEventListener('submit',e=>e.preventDefault());
+$('appForm').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.type!=='file'){e.preventDefault();sendApplication()}});
+$('sendBtn').addEventListener('click',sendApplication);
+
+async function sendApplication(){
+  const f=$('appForm'),old=apps[myId];
+  if(!validate(f,old&&old.status!=='cancelled'?old:undefined)){toast('Formadagi xatolarni tuzating.');return}
+  const btn=$('sendBtn');btn.disabled=true;btn.textContent='Yuklanmoqda...';
+  try{
+    const again=old&&old.status==='cancelled';
+    const a=old&&!again?old:{id:nextAppId()};
+    if(again){
+      old.replaced=true;
+      await patchCloud('apps/'+old.id+'/replaced',true);
+      a.doc1=a.doc2=a.doc1Data=a.doc2Data='';
+    }
+    ['name','sid','major','course','phone','address','note'].forEach(k=>a[k]=f.elements[k].value.trim());
+    a.sid=a.sid.toUpperCase();
+    a.phone='+998 '+formatPhone(a.phone);
+    for(const [idx,k] of ['doc1','doc2'].entries()){
+      const file=f.elements[k].files[0];
+      if(file){
+        a[k]=file.name;
+        a[k+'Data']=await fileToBase64(file);
+      }
+    }
+    Object.assign(a,{date:new Date().toLocaleDateString('ru-RU'),status:'review',reason:'',room:'',viewed:false});
+    a.owner=user?user.login:'';apps[a.id]=a;myId=cabinetId=a.id;
+    if(user&&user.role==='student'){
+      user.appId=myId;
+      await patchCloud('accounts/'+user.login+'/appId',myId);
+    }
+    await patchCloud('apps/'+a.id,a);
+    renderAll();
+    f.reset();$('formNote').hidden=true;f.querySelectorAll('.hint').forEach(h=>h.textContent='');
+    renderCabinet();window.scrollTo(0,0);
+    logActivity('Yangi ariza kelib tushdi',a.name+' · Hozirgina','#3b82f6');
+    toast('Arizangiz va PDF hujjatlar bulutga yuklandi: '+a.id);
+  }finally{
+    btn.disabled=false;btn.textContent='Arizani yuborish';
+  }
+}
+
+function setRole(role,id){
+  $('roleSwitch').value=role;
+  document.querySelector('.sidebar').style.display=role==='student'?'none':'flex';
+  document.querySelector('.main').style.marginLeft=role==='student'?'0':'';
+  if(role==='student'){
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    cabinetId=id||myId;
+    renderCabinet();
+    $('studentView').style.display='block';
+    $('crumb').textContent='Talaba kabineti';
+  }else{
+    showScreen('dashboard');
+  }
+}
+$('roleSwitch').addEventListener('change',e=>setRole(e.target.value));
+
+function nextAppId(){const n=Math.max(248,...Object.keys(apps).concat(removed).map(i=>+i.slice(-4)));return 'DF-2026-'+String(n+1).padStart(4,'0')}
+async function deleteStudent(appId,login){
+  if(appId){
+    const owner=apps[appId]&&apps[appId].owner;
+    for(const [l,a] of accounts)if(a.role==='student'&&(l===owner||a.appId===appId))login=l;
+    const ids=Object.values(apps).filter(a=>a&&(a.id===appId||(login&&a.owner===login))).map(a=>a.id);
+    if(!ids.includes(appId))ids.push(appId);
+    for(const i of ids){
+      removed.push(i);
+      delete apps[i];
+      await deleteCloud('apps/'+i);
+    }
+    await patchCloud('removed',removed);
+  }
+  if(login){
+    accounts.delete(login);
+    await deleteCloud('accounts/'+login);
+  }
+  renderAll();toast('Talaba o‘chirildi.');
+}
+
+function renderStudents(){
+  const body=$('studentRows');
+  const activeApps=Object.values(apps).filter(a=>a&&!a.replaced).sort((a,b)=>b.id.localeCompare(a.id));
+  const statusText={review:'Ariza ko‘rib chiqilmoqda',fix:'Tuzatish kerak',approved:'Joylashtirilgan',cancelled:'Bekor qilingan'};
+  let html=activeApps.map(a=>`
+    <tr data-app="${a.id}">
+      <td><b>${escapeHtml(a.name)}</b></td>
+      <td>${escapeHtml(a.sid)}</td>
+      <td>${escapeHtml(a.major)}</td>
+      <td>${a.course}</td>
+      <td><span class="status ${STATUS[a.status][1]}">${statusText[a.status]}</span></td>
+      <td><button type="button" class="row-action del" style="color:var(--red)" onclick="confirmDelStudent(this,'${a.id}','')">O‘chirish</button></td>
+    </tr>`).join('');
+
+  for(const [login,a] of accounts){
+    if(a.role!=='student'||(a.appId&&apps[a.appId]&&!apps[a.appId].replaced))continue;
+    html+=`
+      <tr data-login="${login}">
+        <td><b>${escapeHtml(a.name)}</b> <small style="color:var(--muted)">(${login})</small></td>
+        <td>—</td><td>—</td><td>—</td>
+        <td><span class="status s-pending">Ariza bermagan</span></td>
+        <td><button type="button" class="row-action del" style="color:var(--red)" onclick="confirmDelStudent(this,'','${login}')">O‘chirish</button></td>
+      </tr>`;
+  }
+  body.innerHTML=html;
+  filterStudents();
+}
+
+function confirmDelStudent(btn,appId,login){
+  if(btn.dataset.sure){deleteStudent(appId,login)}
+  else{btn.dataset.sure=1;btn.textContent='Aniqmi? Yana bosing';setTimeout(()=>{delete btn.dataset.sure;btn.textContent='O‘chirish'},4000)}
+}
+
+function filterStudents(){
+  const q=$('studentSearch').value.trim().toLowerCase(),c=$('courseFilter').value,st=$('studentStatusFilter').value;
+  const rows=[...document.querySelectorAll('#studentRows tr')];let n=0;
+  rows.forEach(r=>{
+    const text=[0,1,2].map(i=>r.cells[i].textContent).join(' ').toLowerCase();
+    const ok=text.includes(q)&&(c==='all'||r.cells[3].textContent.trim()===c)&&(st==='all'||r.querySelector('.status').classList.contains(st));
+    r.style.display=ok?'':'none';if(ok)n++;
+  });
+  $('studentCount').textContent='Topildi: '+n+' / '+rows.length;
+  $('studentEmpty').hidden=n>0;
+}
+
+function filterRows(){
+  const q=$('searchInput').value.toLowerCase(),f=$('statusFilter').value;
+  document.querySelectorAll('#applicationRows tr').forEach(r=>r.style.display=(r.textContent.toLowerCase().includes(q)&&(f==='all'||r.dataset.status===f))?'':'none');
+}
+
+const DEFAULT_ACCOUNTS=[
+  ['admin',{salt:'5ffdeb022f831d41823523300b77a19d',hash:'ecb16bd5657eafa290531c34d1995323acc0183dc043a0656e6a03cedb6227d1',role:'admin',name:'Admin Manager'}],
+  ['talaba',{salt:'7b183a652403d4fea535183feb2e13ac',hash:'6821b27bd49a352e80d1069b33be9b28e611c00be42fbeaf4dee4c1bf7c531c7',role:'student',name:'Sardor Aliyev',appId:'DF-2026-0248',secret:'sardor'}]
+];
+const accounts=new Map(JSON.parse(JSON.stringify(DEFAULT_ACCOUNTS)));
+let user=null,registering=false;
+
+function showPass(btn,show){
+  $(btn.dataset.for).type=show?'text':'password';
+  btn.setAttribute('aria-pressed',show);
+  btn.setAttribute('aria-label',show?'Parolni yashirish':'Parolni ko‘rsatish');
+}
+document.querySelectorAll('.eye').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();showPass(b,$(b.dataset.for).type==='password')}));
+
+function nextLogin(){let n=1,l='talaba';while(accounts.has(l))l='talaba'+(++n);return l}
+function setMode(reg){
+  document.querySelectorAll('.eye').forEach(b=>showPass(b,false));
+  registering=reg;
+  $('regNameField').hidden=$('regSecretField').hidden=$('regPass2Field').hidden=!reg;
+  $('loginTitle').textContent=reg?'Talaba akkaunti ochish':'DormFlow’ga kirish';
+  $('loginBtn').textContent=reg?'Ro‘yxatdan o‘tish':'Kirish';
+  $('modeBtn').textContent=reg?'Akkauntim bor, kirish':'Talaba sifatida ro‘yxatdan o‘tish';
+  ['regName','regSecret','loginUser','loginPass','regPass2'].forEach(id=>$(id).value='');
+  $('loginErr').textContent='';$('helpText').hidden=true;
+  const u=$('loginUser');u.readOnly=reg;u.style.background=reg?'#f1f5f9':'';
+  if(reg)u.value=nextLogin();
+}
+
+const toHex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+async function hashPass(pass,salt){
+  const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveBits']);
+  const bytes=new Uint8Array(salt.match(/../g).map(x=>parseInt(x,16)));
+  return toHex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:bytes,iterations:150000},key,256));
+}
+async function setPass(acc,pass){acc.salt=toHex(crypto.getRandomValues(new Uint8Array(16)));acc.hash=await hashPass(pass,acc.salt);delete acc.pass}
+async function checkPass(acc,pass){return !!acc&&await hashPass(pass,acc.salt)===acc.hash}
+
+let fails=0,lockUntil=0,busy=false;
+try{lockUntil=+localStorage.getItem('dormflow-lock')||0}catch(e){}
+function lock(){lockUntil=Date.now()+60000;fails=0;try{localStorage.setItem('dormflow-lock',lockUntil)}catch(e){}}
+async function enter(){if(busy)return;busy=true;try{await loadCloud();await doEnter()}finally{busy=false}}
+
+function activateUserSession(login){
+  user=accounts.get(login);user.login=login;
+  try{sessionStorage.setItem(SESSION_KEY,login)}catch(e){}
+  $(user.role==='admin'?'adminAccount':'studentAccount').append($('accountCard'));
+  $('accName').textContent=user.name;$('accLogin').textContent='Login: '+login;
+  $('login').hidden=true;document.querySelector('.app').hidden=false;
+  $('topAvatar').textContent=initials(user.name);
+  myId=user.appId||null;
+  renderAll();
+  setRole(user.role);
+  if(user.role==='student'&&!myId)$('appForm').elements.name.value=user.name;
+}
+
+async function doEnter(){
+  const login=registering?nextLogin():$('loginUser').value.trim().toLowerCase(),pass=$('loginPass').value,err=m=>$('loginErr').textContent=m;
+  if(registering){
+    const name=$('regName').value.trim();
+    const secret=$('regSecret').value.trim().toLowerCase();
+    if(name.split(/\s+/).length<2)return err('Familiya va ismni yozing.');
+    if(secret.length<3)return err('Kamida 3 harfli maxfiy kalit so‘z kiriting.');
+    if(pass.length<6)return err('Parol kamida 6 belgidan iborat bo‘lsin.');
+    if(pass!==$('regPass2').value)return err('Parollar bir xil emas.');
+    const acc={role:'student',name,secret};await setPass(acc,pass);accounts.set(login,acc);
+    await patchCloud('accounts/'+login,acc);
+  }else{
+    if(Date.now()<lockUntil)return err('Juda ko‘p urinish. '+Math.ceil((lockUntil-Date.now())/1000)+' soniyadan keyin urining.');
+    if(!await checkPass(accounts.get(login),pass)){
+      if(++fails>=5){lock();return err('5 marta xato. Kirish 1 daqiqaga yopildi.')}
+      return err('Login yoki parol noto‘g‘ri.');
+    }
+    fails=0;
+  }
+  const isNew=registering;
+  setMode(false);
+  if(isNew)toast('Ro‘yxatdan o‘tdingiz! Loginingiz: '+login);
+  activateUserSession(login);
+  window.scrollTo(0,0);
+}
+
+function logout(){
+  if(user&&user.role==='student')user.appId=myId;
+  user=null;myId=cabinetId=null;
+  try{sessionStorage.removeItem(SESSION_KEY)}catch(e){}
+  const f=$('appForm');f.reset();$('formNote').hidden=true;
+  f.querySelectorAll('.err,.hint').forEach(x=>x.textContent='');
+  f.querySelectorAll('.invalid').forEach(x=>x.classList.remove('invalid'));
+  document.querySelector('.app').hidden=true;$('login').hidden=false;setMode(false);
+  closePass();$('resetUser').value=$('resetPass').value=$('resetErr').textContent='';
+  loadCloud();
+}
+
+$('loginBtn').addEventListener('click',enter);
+$('modeBtn').addEventListener('click',()=>setMode(!registering));
+$('login').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')enter()});
+$('logoutBtn').addEventListener('click',logout);
+
+function toggleHelp(text){const h=$('helpText');const same=!h.hidden&&h.textContent===text;h.textContent=text;h.hidden=same}
+$('forgotBtn').addEventListener('click',()=>{
+  $('fpLogin').value=$('loginUser').value.trim();
+  $('fpSecret').value=$('fpNewPass').value=$('fpErr').textContent='';
+  $('forgotModal').hidden=false;
+  $('fpLogin').focus();
+});
+$('helpBtn').addEventListener('click',()=>toggleHelp('Akkauntingiz bo‘lmasa, ro‘yxatdan o‘ting. Login avtomatik beriladi (uni eslab qoling), parol kamida 6 belgi bo‘ladi.'));
+
+$('fpSaveBtn').addEventListener('click',async()=>{
+  await loadCloud();
+  const l=$('fpLogin').value.trim().toLowerCase();
+  const sec=$('fpSecret').value.trim().toLowerCase();
+  const np=$('fpNewPass').value;
+  const err=m=>$('fpErr').textContent=m;
+  const acc=accounts.get(l);
+  if(!acc||acc.role!=='student')return err('Bunday talaba logini topilmadi.');
+  if(!acc.secret||acc.secret!==sec)return err('Maxfiy kalit so‘z noto‘g‘ri. Yotoqxona adminiga murojaat qiling.');
+  if(np.length<6)return err('Yangi parol kamida 6 belgidan iborat bo‘lsin.');
+  await setPass(acc,np);
+  await patchCloud('accounts/'+l,{salt:acc.salt,hash:acc.hash});
+  $('forgotModal').hidden=true;
+  $('loginUser').value=l;
+  toast('Parolingiz yangilandi! Endi yangi parol bilan kiring.');
+});
+
+function closePass(){$('passModal').hidden=true;['oldPass','newPass','newPass2'].forEach(id=>$(id).value='');$('passErr').textContent='';document.querySelectorAll('#passModal .eye').forEach(b=>showPass(b,false))}
+$('passBtn').addEventListener('click',()=>{$('passModal').hidden=false;$('oldPass').focus()});
+$('passClose').addEventListener('click',closePass);
+$('topAvatar').addEventListener('click',()=>showScreen(user.role==='admin'?'settings':'studentSettings'));
+$('settingsBack').addEventListener('click',()=>{$('studentSettings').classList.remove('active');$('studentView').style.display='block';$('crumb').textContent='Talaba kabineti'});
+
+async function changePass(){
+  const old=$('oldPass').value,n=$('newPass').value,err=m=>$('passErr').textContent=m;
+  if(!await checkPass(user,old))return err('Joriy parol noto‘g‘ri.');
+  if(n.length<6)return err('Yangi parol kamida 6 belgidan iborat bo‘lsin.');
+  if(n===old)return err('Yangi parol eskisidan farq qilsin.');
+  if(n!==$('newPass2').value)return err('Yangi parollar bir xil emas.');
+  await setPass(user,n);
+  await patchCloud('accounts/'+user.login,{salt:user.salt,hash:user.hash});
+  closePass();toast('Parol almashtirildi va bulutga saqlandi.');
+}
+$('passSave').addEventListener('click',changePass);
+$('passModal').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')changePass();if(e.key==='Escape')closePass()});
+
+$('resetBtn').addEventListener('click',async()=>{
+  const loginKey=$('resetUser').value.trim().toLowerCase();
+  const a=accounts.get(loginKey),n=$('resetPass').value,err=m=>$('resetErr').textContent=m;
+  if(!a||a.role!=='student')return err('Bunday talaba logini topilmadi.');
+  if(n.length<6)return err('Parol kamida 6 belgidan iborat bo‘lsin.');
+  await setPass(a,n);
+  await patchCloud('accounts/'+loginKey,{salt:a.salt,hash:a.hash});
+  $('resetUser').value=$('resetPass').value=$('resetErr').textContent='';
+  toast('Talaba paroli yangilandi (barcha qurilmalarda kuchga kirdi).');
+});
+
+$('resetDemoBtn').addEventListener('click',async()=>{
+  const btn=$('resetDemoBtn');
+  if(!btn.dataset.sure){
+    btn.dataset.sure=1;
+    btn.textContent='Tasdiqlash uchun yana bosing!';
+    setTimeout(()=>{delete btn.dataset.sure;btn.textContent='↺ Boshlang‘ich holatga qaytarish'},4000);
+    return;
+  }
+  accounts.clear();
+  JSON.parse(JSON.stringify(DEFAULT_ACCOUNTS)).forEach(([l,a])=>accounts.set(l,a));
+  apps=JSON.parse(JSON.stringify(INITIAL_APPS));
+  ROOM_LIST=FLOORS.flatMap(f=>Array.from({length:10},(_,i)=>({no:f*100+i+1,floor:f,cap:4})));
+  removed=[];
+  await initFullCloud();
+  localStorage.removeItem('dormflow-lock');
+  sessionStorage.removeItem(SESSION_KEY);
+  location.reload();
+});
+
+let activeWrites=0;
+async function initFullCloud(){
+  const payload={
+    accounts:Object.fromEntries(accounts),
+    apps,
+    removed,
+    rooms:ROOM_LIST,
+    activities
+  };
+  activeWrites++;setSyncUI('syncing');
+  try{
+    const res=await fetch(BASE_URL+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    setSyncUI(res.ok?'online':'error');
+  }catch(e){setSyncUI('error')}
+  finally{activeWrites--}
+}
+
+async function patchCloud(path,data){
+  activeWrites++;setSyncUI('syncing');
+  try{
+    const isPrimitive=typeof data!=='object'||data===null||Array.isArray(data);
+    const res=await fetch(BASE_URL+'/'+path+'.json',{
+      method:isPrimitive?'PUT':'PATCH',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(data)
+    });
+    setSyncUI(res.ok?'online':'error');
+  }catch(e){setSyncUI('error')}
+  finally{activeWrites--}
+}
+
+async function deleteCloud(path){
+  activeWrites++;setSyncUI('syncing');
+  try{
+    const res=await fetch(BASE_URL+'/'+path+'.json',{method:'DELETE'});
+    setSyncUI(res.ok?'online':'error');
+  }catch(e){setSyncUI('error')}
+  finally{activeWrites--}
+}
+
+async function loadCloud(){
+  if(activeWrites>0)return;
+  try{
+    const res=await fetch(BASE_URL+'.json?t='+Date.now());
+    if(!res.ok){setSyncUI('error');return;}
+    const data=await res.json();
+    if(!data){
+      await initFullCloud();
+      return;
+    }
+    if(data.accounts){
+      accounts.clear();
+      Object.entries(data.accounts).forEach(([l,a])=>{if(a)accounts.set(l,a)});
+    }
+    if(data.apps){
+      apps=data.apps;
+      Object.values(apps).forEach(a=>{if(a&&a.room)a.room=roomLabel(parseInt(a.room))});
+    }else{
+      apps={};
+    }
+    if(data.rooms)ROOM_LIST=data.rooms.filter(Boolean);
+    if(data.removed)removed=data.removed;
+    if(data.activities)activities=data.activities;
+
+    if(user){
+      const freshUser=accounts.get(user.login);
+      if(freshUser){
+        freshUser.login=user.login;
+        user=freshUser;
+        if(user.role==='student'){
+          myId=user.appId||myId;
+          cabinetId=myId;
+          renderCabinet();
+        }
+      }
+    }
+    renderAll();
+    setSyncUI('online');
+  }catch(e){
+    setSyncUI('error');
+  }
+}
+
+function setSyncUI(state){
+  const cs=$('cloudStatus'),sb=$('syncBadge');
+  if(state==='online'){
+    if(cs){cs.textContent='Onlayn baza ulandi. Barcha qurilmalarda sinxron ishlaydi.';cs.style.background='#e6f7ef';cs.style.color='#16845f';}
+    if(sb){sb.textContent='● Onlayn baza ulangan';sb.style.background='#e6f7ef';sb.style.color='#15966a';}
+  }else if(state==='syncing'){
+    if(sb){sb.textContent='↻ Saqlanmoqda...';sb.style.background='#fff5df';sb.style.color='#a66a08';}
+  }else{
+    if(cs){cs.textContent='Internet yoki Firebase ulanishida xatolik!';cs.style.background='#fff0f1';cs.style.color='#d34b56';}
+    if(sb){sb.textContent='● Oflayn (ulanish xatosi)';sb.style.background='#fff0f1';sb.style.color='#d34b56';}
+  }
+}
+
+loadCloud().then(()=>{
+  if(registering)$('loginUser').value=nextLogin();
+  try{
+    const savedLogin=sessionStorage.getItem(SESSION_KEY);
+    if(savedLogin&&accounts.has(savedLogin)){
+      activateUserSession(savedLogin);
+    }
+  }catch(e){}
+});
+setInterval(()=>{
+  if(!document.hidden&&activeWrites===0)loadCloud();
+},4000);
+</script>
+</body>
+</html>
